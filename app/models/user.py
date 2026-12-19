@@ -15,6 +15,7 @@ class User(Base):
     name = Column(String(255), nullable=True)
     email = Column(String(255), unique=True, nullable=False, index=True)
     phone = Column(String(50), nullable=True)
+    profile_image_url = Column(String(2048), nullable=True)
     password_hash = Column(String(255), nullable=False)
     role = Column(String(50), nullable=False, default="user")
     is_active = Column(Integer, nullable=False, default=1)

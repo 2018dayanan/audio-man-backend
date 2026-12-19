@@ -21,6 +21,7 @@ def admin_list_users(
             name=u.name,
             email=u.email,
             phone=u.phone,
+            profile_image_url=u.profile_image_url,
             role=u.role,
             created_at=u.created_at,
         )
@@ -45,6 +46,7 @@ def admin_get_user(
         name=user.name,
         email=user.email,
         phone=user.phone,
+        profile_image_url=user.profile_image_url,
         role=user.role,
         created_at=user.created_at,
     )

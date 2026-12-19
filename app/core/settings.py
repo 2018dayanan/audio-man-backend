@@ -37,6 +37,10 @@ class Settings:
     algorithm: str = "HS256"
     access_token_expire_minutes: int = 30
     database_url: str
+    aws_access_key_id: Optional[str]
+    aws_secret_access_key: Optional[str]
+    s3_bucket_name: Optional[str]
+    aws_region: Optional[str]
 
     def __init__(self) -> None:
         self.app_name = os.environ.get("APP_NAME", self.app_name)
@@ -49,6 +53,17 @@ class Settings:
         self.database_url = _env_var("DATABASE_URL")
         if self.database_url.startswith("postgres://"):
             self.database_url = self.database_url.replace("postgres://", "postgresql+psycopg2://", 1)
+        self.aws_access_key_id = (
+            os.environ.get("AWS_ACCESS_KEY_ID")
+            or os.environ.get("ACCESS_KEY_ID")
+        )
+        self.aws_secret_access_key = (
+            os.environ.get("AWS_SECRET_ACCESS_KEY")
+            or os.environ.get("SECRT_ACCESS_KEY")
+            or os.environ.get("SECRET_ACCESS_KEY")
+        )
+        self.s3_bucket_name = os.environ.get("S3_BUCKET_NAME")
+        self.aws_region = os.environ.get("AWS_REGION")
 
 
 @lru_cache

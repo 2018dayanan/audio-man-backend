@@ -1,13 +1,17 @@
 from contextlib import asynccontextmanager
+import json
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse, Response
+from sqlalchemy import text
 
 from app.api.routes.user import routers as user_routers
 from app.api.routes.admin import routers as admin_routers
 from app.core.settings import get_settings
 from app.db.base import Base
 from app.db.session import engine
+from app.api.deps import AuthenticationError
 from app.models.admin import Admin
 from app.models.user import User
 
@@ -17,10 +21,83 @@ settings = get_settings()
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     Base.metadata.create_all(bind=engine)
+    # create_all creates missing tables but does not add columns to existing ones.
+    with engine.begin() as connection:
+        connection.execute(
+            text("ALTER TABLE users ADD COLUMN IF NOT EXISTS profile_image_url VARCHAR(2048)")
+        )
+        connection.execute(
+            text("ALTER TABLE admins ADD COLUMN IF NOT EXISTS profile_image_url VARCHAR(2048)")
+        )
     yield
 
 
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
+
+
+@app.middleware("http")
+async def standardize_json_responses(request: Request, call_next):
+    response = await call_next(request)
+    # Swagger requires the OpenAPI document to remain unwrapped at the top level.
+    if request.url.path == app.openapi_url:
+        return response
+
+    content_type = response.headers.get("content-type", "")
+    if "application/json" not in content_type:
+        return response
+
+    if hasattr(response, "body"):
+        body = response.body
+    else:
+        body = b"".join([chunk async for chunk in response.body_iterator])
+    if not body:
+        return Response(
+            content=body,
+            status_code=response.status_code,
+            headers=dict(response.headers),
+            media_type=content_type,
+            background=response.background,
+        )
+
+    try:
+        payload = json.loads(body)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return Response(
+            content=body,
+            status_code=response.status_code,
+            headers=dict(response.headers),
+            media_type=content_type,
+            background=response.background,
+        )
+
+    if isinstance(payload, dict) and "status" in payload and "message" in payload:
+        envelope = payload
+    elif response.status_code >= 400:
+        message = payload.get("detail", "Request failed") if isinstance(payload, dict) else "Request failed"
+        envelope = {"status": False, "message": message}
+        if isinstance(payload, dict) and "errors" in payload:
+            envelope["errors"] = payload["errors"]
+    else:
+        envelope = {"status": True, "message": "Success", "data": payload}
+
+    headers = dict(response.headers)
+    headers.pop("content-length", None)
+    headers.pop("content-type", None)
+    return JSONResponse(
+        content=envelope,
+        status_code=response.status_code,
+        headers=headers,
+        background=response.background,
+    )
+
+
+@app.exception_handler(AuthenticationError)
+async def authentication_error_handler(_request: Request, exc: AuthenticationError):
+    return JSONResponse(
+        status_code=401,
+        content={"status": False, "message": exc.message},
+        headers={"WWW-Authenticate": "Bearer"},
+    )
 
 app.add_middleware(
     CORSMiddleware,
@@ -47,8 +124,3 @@ def favicon():
     return {"detail": "Not Found"}
 
 
-@app.get("/docs")
-@app.get("/redoc")
-@app.get("/openapi.json")
-def disable_docs():
-    return {"detail": "Not Found"}

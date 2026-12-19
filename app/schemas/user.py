@@ -16,12 +16,18 @@ class UserLogin(BaseModel):
     password: str
 
 
+class UserProfileUpdate(BaseModel):
+    name: Optional[str] = None
+    phone: Optional[str] = None
+
+
 class UserPublic(BaseModel):
     id: int
     uuid: Optional[str] = None
     name: Optional[str] = None
     email: EmailStr
     phone: Optional[str] = None
+    profile_image_url: Optional[str] = None
     role: Optional[str] = None
     created_at: Optional[datetime] = None
 

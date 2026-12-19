@@ -1,7 +1,6 @@
 from datetime import timedelta
 
 from fastapi import APIRouter, Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -37,20 +36,18 @@ def register(user_in: UserCreate, db: Session = Depends(get_db)):
         name=user.name,
         email=user.email,
         phone=user.phone,
+        profile_image_url=user.profile_image_url,
         role=user.role,
         # created_at=user.created_at,
     )
 
 
 @router.post("/login", response_model=Token)
-def login(
-    form_data: OAuth2PasswordRequestForm = Depends(),
-    db: Session = Depends(get_db),
-):
+def login(login_in: UserLogin, db: Session = Depends(get_db)):
     user = db.execute(
-        select(User).where(User.email == form_data.username)
+        select(User).where(User.email == login_in.email)
     ).scalar_one_or_none()
-    if user is None or not verify_password(form_data.password, user.password_hash):
+    if user is None or not verify_password(login_in.password, user.password_hash):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect email or password",
