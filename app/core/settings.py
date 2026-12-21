@@ -35,7 +35,7 @@ class Settings:
     debug: bool = False
     secret_key: str
     algorithm: str = "HS256"
-    access_token_expire_minutes: int = 30
+    access_token_expire_minutes: int = 10000
     database_url: str
     aws_access_key_id: Optional[str]
     aws_secret_access_key: Optional[str]

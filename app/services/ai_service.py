@@ -2,6 +2,7 @@ import logging
 import mimetypes
 import os
 import tempfile
+import time
 from typing import List, Optional
 
 from fastapi import HTTPException, status
@@ -55,11 +56,29 @@ def _download_audio(record: AudioRecord, bucket: str) -> str:
         raise HTTPException(status_code=502, detail="Could not read the stored audio file")
 
 
+def _file_state_name(file) -> str:
+    state = getattr(file, "state", None)
+    return (getattr(state, "name", None) or str(state or "")).upper()
+
+
+def _wait_until_active(client, uploaded, timeout_seconds: int = 120):
+    deadline = time.time() + timeout_seconds
+    while _file_state_name(uploaded) == "PROCESSING":
+        if time.time() >= deadline:
+            raise RuntimeError("Gemini file processing timed out")
+        time.sleep(2)
+        uploaded = client.files.get(name=uploaded.name)
+    if _file_state_name(uploaded) == "FAILED":
+        raise RuntimeError("Gemini could not process the uploaded audio file")
+    return uploaded
+
+
 def _gemini_audio_content(record: AudioRecord, path: str):
     settings = _settings()
     client = genai.Client(api_key=settings.gemini_api_key)
     mime_type = record.content_type or mimetypes.guess_type(path)[0] or "audio/mp4"
     uploaded = client.files.upload(file=path, config={"mime_type": mime_type})
+    uploaded = _wait_until_active(client, uploaded)
     return client, uploaded
 
 
@@ -89,9 +108,18 @@ def transcribe_and_summarize(record: AudioRecord, db: Session) -> AudioRecord:
         return record
     except HTTPException:
         raise
-    except Exception:
+    except Exception as exc:
         db.rollback()
         logger.exception("Gemini audio summarization failed for audio record %s", record.id)
+        message = str(exc).lower()
+        if "corrupted" in message or "malformed" in message or "unable to process input" in message:
+            raise HTTPException(
+                status_code=422,
+                detail=(
+                    "This recording file is incomplete or damaged, so it cannot be transcribed. "
+                    "Please record the audio again and retry."
+                ),
+            )
         raise HTTPException(status_code=502, detail="AI could not transcribe or summarize this audio")
     finally:
         if gemini_file is not None:

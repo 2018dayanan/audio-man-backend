@@ -16,6 +16,7 @@ from app.db.session import engine
 from app.api.deps import AuthenticationError
 from app.models.admin import Admin
 from app.models.audio import AudioRecord
+from app.models.chat import ChatConversation, ChatMessage
 from app.models.user import User
 
 settings = get_settings()
