@@ -1,5 +1,7 @@
 from contextlib import asynccontextmanager
 import json
+import logging
+import time
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -18,6 +20,17 @@ from app.models.user import User
 
 settings = get_settings()
 
+_app_logger = logging.getLogger("app")
+if not _app_logger.handlers and not logging.getLogger().handlers:
+    _handler = logging.StreamHandler()
+    _handler.setFormatter(
+        logging.Formatter("%(asctime)s %(levelname)s [%(name)s] %(message)s")
+    )
+    _app_logger.addHandler(_handler)
+_app_logger.setLevel(logging.INFO)
+
+logger = logging.getLogger("app.http")
+
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
@@ -30,10 +43,36 @@ async def lifespan(_app: FastAPI):
         connection.execute(
             text("ALTER TABLE admins ADD COLUMN IF NOT EXISTS profile_image_url VARCHAR(2048)")
         )
+        connection.execute(text("ALTER TABLE audio_records ADD COLUMN IF NOT EXISTS transcript TEXT"))
+        connection.execute(text("ALTER TABLE audio_records ADD COLUMN IF NOT EXISTS summary TEXT"))
     yield
 
 
 app = FastAPI(title=settings.app_name, lifespan=lifespan)
+
+
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+    started = time.perf_counter()
+    try:
+        response = await call_next(request)
+    except Exception:
+        elapsed_ms = (time.perf_counter() - started) * 1000
+        logger.exception(
+            "HTTP %s %s failed after %.0f ms", request.method, request.url.path, elapsed_ms
+        )
+        raise
+    elapsed_ms = (time.perf_counter() - started) * 1000
+    level = logging.WARNING if response.status_code >= 400 else logging.INFO
+    logger.log(
+        level,
+        "HTTP %s %s -> %s (%.0f ms)",
+        request.method,
+        request.url.path,
+        response.status_code,
+        elapsed_ms,
+    )
+    return response
 
 
 @app.middleware("http")

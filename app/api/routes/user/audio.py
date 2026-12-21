@@ -28,6 +28,8 @@ def _audio_response(record: AudioRecord) -> AudioRecordPublic:
         audio_url=get_audio_download_url(record.s3_key),
         content_type=record.content_type,
         size_bytes=record.size_bytes,
+        transcript=record.transcript,
+        summary=record.summary,
         created_at=record.created_at,
         updated_at=record.updated_at,
     )

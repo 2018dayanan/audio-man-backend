@@ -18,6 +18,8 @@ class AudioRecord(Base):
     s3_key = Column(String(1024), nullable=False, unique=True)
     content_type = Column(String(100), nullable=False)
     size_bytes = Column(Integer, nullable=False)
+    transcript = Column(Text, nullable=True)
+    summary = Column(Text, nullable=True)
     created_at = Column(DateTime, nullable=False, default=datetime.utcnow)
     updated_at = Column(DateTime, nullable=False, default=datetime.utcnow, onupdate=datetime.utcnow)
 

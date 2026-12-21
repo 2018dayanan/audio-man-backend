@@ -41,6 +41,8 @@ class Settings:
     aws_secret_access_key: Optional[str]
     s3_bucket_name: Optional[str]
     aws_region: Optional[str]
+    gemini_api_key: Optional[str]
+    gemini_model: str = "gemini-3.5-flash-lite"
 
     def __init__(self) -> None:
         self.app_name = os.environ.get("APP_NAME", self.app_name)
@@ -64,6 +66,8 @@ class Settings:
         )
         self.s3_bucket_name = os.environ.get("S3_BUCKET_NAME")
         self.aws_region = os.environ.get("AWS_REGION")
+        self.gemini_api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        self.gemini_model = os.environ.get("GEMINI_MODEL", self.gemini_model)
 
 
 @lru_cache

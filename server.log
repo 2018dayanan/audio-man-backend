@@ -1,0 +1,552 @@
+INFO:     Will watch for changes in these directories: ['/Users/manday/Projects /eonpulse_tech/audio-man/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [40555] using WatchFiles
+/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/auth/__init__.py:54: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/oauth2/__init__.py:40: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/api_core/_python_version_support.py:242: FutureWarning: You are using a non-supported Python version (3.9.6). Google will not post any further updates to google.api_core supporting this Python version. Please upgrade to the latest Python version, or at least Python 3.11, and then update google.api_core.
+  warnings.warn(message, FutureWarning)
+/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/api_core/_python_version_support.py:242: FutureWarning: You are using a non-supported Python version (3.9.6). Google will not post any further updates to google.ai.generativelanguage_v1beta supporting this Python version. Please upgrade to the latest Python version, or at least Python 3.11, and then update google.ai.generativelanguage_v1beta.
+  warnings.warn(message, FutureWarning)
+INFO:     Started server process [40557]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+2026-12-20 17:53:31,722 INFO [app.http] HTTP GET /health -> 200 (1 ms)
+INFO:     127.0.0.1:53167 - "GET /health HTTP/1.1" 200 OK
+2026-12-20 17:53:31,736 WARNING [app.http] HTTP POST /api/ai/chat -> 401 (2 ms)
+INFO:     127.0.0.1:53168 - "POST /api/ai/chat HTTP/1.1" 401 Unauthorized
+2026-12-20 17:53:31,778 INFO [app.http] HTTP GET /openapi.json -> 200 (33 ms)
+INFO:     127.0.0.1:53169 - "GET /openapi.json HTTP/1.1" 200 OK
+2026-12-20 18:04:18,259 WARNING [app.http] HTTP POST /api/ai/chat -> 401 (7 ms)
+INFO:     192.168.1.49:51032 - "POST /api/ai/chat HTTP/1.1" 401 Unauthorized
+2026-12-20 18:08:10,197 ERROR [app.http] HTTP POST /api/auth/login failed after 190037 ms
+Traceback (most recent call last):
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.OperationalError: could not receive data from server: Operation timed out
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/app/main.py", line 58, in log_requests
+    response = await call_next(request)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 121, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 107, in app
+    response = await f(request)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 426, in app
+    raw_response = await run_endpoint_function(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 316, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/app/api/routes/user/auth.py", line 47, in login
+    user = db.execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/orm/session.py", line 2373, in execute
+    return self._execute_internal(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/orm/session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/orm/context.py", line 341, in orm_execute_statement
+    result = conn.execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1464, in execute
+    return meth(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1686, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1891, in _execute_context
+    return self._exec_single_context(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2019, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2381, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) could not receive data from server: Operation timed out
+
+[SQL: SELECT users.id, users.uuid, users.name, users.email, users.phone, users.profile_image_url, users.password_hash, users.role, users.is_active, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = %(email_1)s]
+[parameters: {'email_1': 'daychy@gmail.com'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+INFO:     127.0.0.1:53285 - "POST /api/auth/login HTTP/1.1" 500 Internal Server Error
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.OperationalError: could not receive data from server: Operation timed out
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/uvicorn/protocols/http/httptools_impl.py", line 415, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/applications.py", line 1138, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/cors.py", line 93, in __call__
+    await self.simple_response(scope, receive, send, request_headers=headers)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/cors.py", line 144, in simple_response
+    await self.app(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 196, in __call__
+    recv_stream.close()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/app/main.py", line 80, in standardize_json_responses
+    response = await call_next(request)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 196, in __call__
+    recv_stream.close()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/app/main.py", line 58, in log_requests
+    response = await call_next(request)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 121, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 107, in app
+    response = await f(request)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 426, in app
+    raw_response = await run_endpoint_function(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 316, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/app/api/routes/user/auth.py", line 47, in login
+    user = db.execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/orm/session.py", line 2373, in execute
+    return self._execute_internal(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/orm/session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/orm/context.py", line 341, in orm_execute_statement
+    result = conn.execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1464, in execute
+    return meth(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1686, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1891, in _execute_context
+    return self._exec_single_context(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2019, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2381, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) could not receive data from server: Operation timed out
+
+[SQL: SELECT users.id, users.uuid, users.name, users.email, users.phone, users.profile_image_url, users.password_hash, users.role, users.is_active, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = %(email_1)s]
+[parameters: {'email_1': 'daychy@gmail.com'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-12-20 18:10:49,127 INFO [app.http] HTTP POST /api/auth/login -> 200 (1430 ms)
+INFO:     127.0.0.1:53330 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-12-20 18:12:50,849 INFO [app.http] HTTP POST /api/auth/login -> 200 (374 ms)
+INFO:     192.168.1.49:51086 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-12-20 18:24:28,354 INFO [app.http] HTTP GET /openapi.json -> 200 (1 ms)
+INFO:     127.0.0.1:53479 - "GET /openapi.json HTTP/1.1" 200 OK
+2026-12-20 18:29:25,910 ERROR [app.http] HTTP POST /api/auth/register failed after 97735 ms
+Traceback (most recent call last):
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.OperationalError: could not receive data from server: Operation timed out
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/app/main.py", line 58, in log_requests
+    response = await call_next(request)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 121, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 107, in app
+    response = await f(request)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 426, in app
+    raw_response = await run_endpoint_function(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 316, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/app/api/routes/user/auth.py", line 17, in register
+    existing = db.execute(select(User).where(User.email == user_in.email)).scalar_one_or_none()
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/orm/session.py", line 2373, in execute
+    return self._execute_internal(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/orm/session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/orm/context.py", line 341, in orm_execute_statement
+    result = conn.execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1464, in execute
+    return meth(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1686, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1891, in _execute_context
+    return self._exec_single_context(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2019, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2381, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) could not receive data from server: Operation timed out
+
+[SQL: SELECT users.id, users.uuid, users.name, users.email, users.phone, users.profile_image_url, users.password_hash, users.role, users.is_active, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = %(email_1)s]
+[parameters: {'email_1': 'chat_test_1797770568@example.com'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+ERROR:    Exception in ASGI application
+Traceback (most recent call last):
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+psycopg2.OperationalError: could not receive data from server: Operation timed out
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/uvicorn/protocols/http/httptools_impl.py", line 415, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/uvicorn/middleware/proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/applications.py", line 1138, in __call__
+    await super().__call__(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/applications.py", line 113, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/errors.py", line 186, in __call__
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/cors.py", line 85, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 196, in __call__
+    recv_stream.close()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/app/main.py", line 80, in standardize_json_responses
+    response = await call_next(request)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 196, in __call__
+    recv_stream.close()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/contextlib.py", line 135, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_utils.py", line 85, in collapse_excgroups
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 193, in __call__
+    response = await self.dispatch_func(request, call_next)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/app/main.py", line 58, in log_requests
+    response = await call_next(request)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 168, in call_next
+    raise app_exc from app_exc.__cause__ or app_exc.__context__
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/base.py", line 144, in coro
+    await self.app(scope, receive_or_disconnect, send_no_error)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/middleware/exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/middleware/asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 121, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 107, in app
+    response = await f(request)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 426, in app
+    raw_response = await run_endpoint_function(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/fastapi/routing.py", line 316, in run_endpoint_function
+    return await run_in_threadpool(dependant.call, **values)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/starlette/concurrency.py", line 38, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/anyio/to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 2502, in run_sync_in_worker_thread
+    return await future
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/anyio/_backends/_asyncio.py", line 986, in run
+    result = context.run(func, *args)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/app/api/routes/user/auth.py", line 17, in register
+    existing = db.execute(select(User).where(User.email == user_in.email)).scalar_one_or_none()
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/orm/session.py", line 2373, in execute
+    return self._execute_internal(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/orm/session.py", line 2271, in _execute_internal
+    result: Result[Any] = compile_state_cls.orm_execute_statement(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/orm/context.py", line 341, in orm_execute_statement
+    result = conn.execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1464, in execute
+    return meth(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1686, in _execute_clauseelement
+    ret = self._execute_context(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 1891, in _execute_context
+    return self._exec_single_context(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2019, in _exec_single_context
+    self._handle_dbapi_exception(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2381, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/base.py", line 2000, in _exec_single_context
+    self.dialect.do_execute(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/sqlalchemy/engine/default.py", line 964, in do_execute
+    cursor.execute(statement, parameters)
+sqlalchemy.exc.OperationalError: (psycopg2.OperationalError) could not receive data from server: Operation timed out
+
+[SQL: SELECT users.id, users.uuid, users.name, users.email, users.phone, users.profile_image_url, users.password_hash, users.role, users.is_active, users.created_at, users.updated_at 
+FROM users 
+WHERE users.email = %(email_1)s]
+[parameters: {'email_1': 'chat_test_1797770568@example.com'}]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2026-12-20 18:29:29,854 INFO [app.http] HTTP GET /health -> 200 (1 ms)
+INFO:     127.0.0.1:53534 - "GET /health HTTP/1.1" 200 OK
+2026-12-20 18:30:19,756 INFO [app.http] HTTP POST /api/auth/register -> 201 (2162 ms)
+INFO:     127.0.0.1:53545 - "POST /api/auth/register HTTP/1.1" 201 Created
+2026-12-20 18:30:21,624 INFO [app.http] HTTP POST /api/auth/login -> 200 (1848 ms)
+INFO:     127.0.0.1:53548 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-12-20 18:30:22,426 INFO [app.api.routes.user.ai] General chat request from user_id=2 history_len=0 question_len=2
+Retrying langchain_google_genai.chat_models._chat_with_retry.<locals>._chat_with_retry in 2.0 seconds as it raised NotFound: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)..
+Retrying langchain_google_genai.chat_models._chat_with_retry.<locals>._chat_with_retry in 4.0 seconds as it raised NotFound: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)..
+Retrying langchain_google_genai.chat_models._chat_with_retry.<locals>._chat_with_retry in 8.0 seconds as it raised NotFound: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)..
+Retrying langchain_google_genai.chat_models._chat_with_retry.<locals>._chat_with_retry in 16.0 seconds as it raised NotFound: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)..
+Retrying langchain_google_genai.chat_models._chat_with_retry.<locals>._chat_with_retry in 32.0 seconds as it raised NotFound: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)..
+2026-12-20 18:31:27,127 ERROR [app.services.ai_service] Gemini general chat failed
+Traceback (most recent call last):
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/api_core/grpc_helpers.py", line 55, in error_remapped_callable
+    return callable_(*args, **kwargs)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/grpc/_interceptor.py", line 276, in __call__
+    response, ignored_call = self._with_call(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/grpc/_interceptor.py", line 331, in _with_call
+    return call.result(), call
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/grpc/_channel.py", line 438, in result
+    raise self
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/grpc/_interceptor.py", line 314, in continuation
+    response, call = self._thunk(new_method).with_call(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/grpc/_channel.py", line 1173, in with_call
+    return _end_unary_response_blocking(state, call, True, None)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/grpc/_channel.py", line 990, in _end_unary_response_blocking
+    raise _InactiveRpcError(state)  # pytype: disable=not-instantiable
+grpc._channel._InactiveRpcError: <_InactiveRpcError of RPC that terminated with:
+	status = StatusCode.NOT_FOUND
+	details = "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)."
+	debug_error_string = "UNKNOWN:Error received from peer ipv4:172.217.118.4:443 {grpc_status:5, grpc_message:"This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started)."}"
+>
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/app/services/ai_service.py", line 212, in general_chat
+    result = model.invoke(messages)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/langchain_google_genai/chat_models.py", line 1676, in invoke
+    return super().invoke(input, config, stop=stop, **kwargs)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/langchain_core/language_models/chat_models.py", line 395, in invoke
+    self.generate_prompt(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/langchain_core/language_models/chat_models.py", line 1025, in generate_prompt
+    return self.generate(prompt_messages, stop=stop, callbacks=callbacks, **kwargs)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/langchain_core/language_models/chat_models.py", line 842, in generate
+    self._generate_with_cache(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/langchain_core/language_models/chat_models.py", line 1091, in _generate_with_cache
+    result = self._generate(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/langchain_google_genai/chat_models.py", line 1790, in _generate
+    response: GenerateContentResponse = _chat_with_retry(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/langchain_google_genai/chat_models.py", line 238, in _chat_with_retry
+    return _chat_with_retry(**params)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/tenacity/__init__.py", line 338, in wrapped_f
+    return copy(f, *args, **kw)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/tenacity/__init__.py", line 477, in __call__
+    do = self.iter(retry_state=retry_state)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/tenacity/__init__.py", line 378, in iter
+    result = action(retry_state)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/tenacity/__init__.py", line 420, in exc_check
+    raise retry_exc.reraise()
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/tenacity/__init__.py", line 187, in reraise
+    raise self.last_attempt.result()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 438, in result
+    return self.__get_result()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/concurrent/futures/_base.py", line 390, in __get_result
+    raise self._exception
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/tenacity/__init__.py", line 480, in __call__
+    result = fn(*args, **kwargs)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/langchain_google_genai/chat_models.py", line 208, in _chat_with_retry
+    return generation_method(**kwargs)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/ai/generativelanguage_v1beta/services/generative_service/client.py", line 889, in generate_content
+    response = rpc(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/api_core/gapic_v1/method.py", line 128, in __call__
+    return wrapped_func(*args, **kwargs)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/api_core/retry/retry_base.py", line 216, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/api_core/timeout.py", line 130, in func_with_timeout
+    return func(*args, **kwargs)
+  File "/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/api_core/grpc_helpers.py", line 57, in error_remapped_callable
+    raise exceptions.from_grpc_error(exc) from exc
+google.api_core.exceptions.NotFound: 404 This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).
+2026-12-20 18:31:28,609 WARNING [app.http] HTTP POST /api/ai/chat -> 502 (66945 ms)
+INFO:     127.0.0.1:53550 - "POST /api/ai/chat HTTP/1.1" 502 Bad Gateway
+WARNING:  WatchFiles detected changes in 'app/core/settings.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [40557]
+/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/auth/__init__.py:54: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/oauth2/__init__.py:40: FutureWarning: You are using a Python version 3.9 past its end of life. Google will update google-auth with critical bug fixes on a best-effort basis, but not with any other fixes or features. Please upgrade your Python version, and then update google-auth.
+  warnings.warn(eol_message.format("3.9"), FutureWarning)
+/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/api_core/_python_version_support.py:242: FutureWarning: You are using a non-supported Python version (3.9.6). Google will not post any further updates to google.api_core supporting this Python version. Please upgrade to the latest Python version, or at least Python 3.11, and then update google.api_core.
+  warnings.warn(message, FutureWarning)
+/Users/manday/Projects /eonpulse_tech/audio-man/backend/venv/lib/python3.9/site-packages/google/api_core/_python_version_support.py:242: FutureWarning: You are using a non-supported Python version (3.9.6). Google will not post any further updates to google.ai.generativelanguage_v1beta supporting this Python version. Please upgrade to the latest Python version, or at least Python 3.11, and then update google.ai.generativelanguage_v1beta.
+  warnings.warn(message, FutureWarning)
+INFO:     Started server process [42389]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+2026-12-20 18:31:57,085 INFO [app.http] HTTP POST /api/auth/login -> 200 (422 ms)
+INFO:     127.0.0.1:53561 - "POST /api/auth/login HTTP/1.1" 200 OK
+2026-12-20 18:31:58,697 INFO [app.api.routes.user.ai] General chat request from user_id=2 history_len=0 question_len=2
+2026-12-20 18:32:02,280 INFO [app.api.routes.user.ai] General chat answered user_id=2 answer_len=59
+2026-12-20 18:32:02,281 INFO [app.http] HTTP POST /api/ai/chat -> 200 (5149 ms)
+INFO:     127.0.0.1:53562 - "POST /api/ai/chat HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [42389]
+INFO:     Stopping reloader process [40555]

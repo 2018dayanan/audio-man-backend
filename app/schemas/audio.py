@@ -18,6 +18,8 @@ class AudioRecordPublic(BaseModel):
     audio_url: str
     content_type: str
     size_bytes: int
+    transcript: Optional[str] = None
+    summary: Optional[str] = None
     created_at: datetime
     updated_at: datetime
 
