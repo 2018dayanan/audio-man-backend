@@ -6,6 +6,7 @@ import time
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, Response
+from sqlalchemy.exc import DBAPIError, OperationalError, SQLAlchemyError
 from sqlalchemy import text
 
 from app.api.routes.user import routers as user_routers
@@ -138,6 +139,27 @@ async def authentication_error_handler(_request: Request, exc: AuthenticationErr
         status_code=401,
         content={"status": False, "message": exc.message},
         headers={"WWW-Authenticate": "Bearer"},
+    )
+
+
+@app.exception_handler(SQLAlchemyError)
+async def database_error_handler(_request: Request, exc: SQLAlchemyError):
+    # Do not expose SQL, credentials, hostnames, or driver details to clients.
+    logger.error("Database request failed (%s)", type(exc).__name__)
+    connection_error = isinstance(exc, OperationalError) or (
+        isinstance(exc, DBAPIError) and exc.connection_invalidated
+    )
+    return JSONResponse(
+        status_code=503 if connection_error else 500,
+        content={
+            "status": False,
+            "message": (
+                "Database is temporarily unavailable. Please retry shortly."
+                if connection_error
+                else "A database error occurred. Please try again later."
+            ),
+        },
+        headers={"Retry-After": "5"} if connection_error else None,
     )
 
 app.add_middleware(
